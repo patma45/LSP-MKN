@@ -1,0 +1,47 @@
+UPDATE WEBSITE — JADWAL SERTIFIKASI 2027
+LSP Mekatronik Konstruksi Nusantara
+
+1. Upload semua file yang ada di folder ZIP ini ke root repository GitHub Pages
+   (sejajar dengan index.html), menggantikan HTML lama yang bernama sama.
+   Jangan hapus assets/, PDF, CNAME, atau file gambar yang sudah tersedia.
+   File baru: jadwal-sertifikasi.html, jadwal-sertifikasi.css, jadwal-sertifikasi.js.
+   sitemap.xml dan robots.txt juga tersedia.
+
+2. Sheet sumber:
+   https://docs.google.com/spreadsheets/d/1mLZ8oFTuxtr5bZS--Lz0e9MYaal3JyXbPkgk5vaKNrg/edit?gid=1141129257
+   Tab Jadwal Publik Website. Website meminta kolom C–N baris 6–500
+   dengan syarat Publikasikan (L) = Ya, bulan 1–12 dan minggu 1–4.
+   Jadwal tentatif tetap ditandai tentatif; status pendaftaran tidak dibuat-buat.
+
+3. PENTING — agar harga tidak hilang akibat data campuran angka dan teks di
+   Google Visualization, pada Jadwal Publik Website ganti formula M7 dengan:
+
+=IF(C7="","",IFERROR(IF(ISNUMBER(VLOOKUP(C7,'Master Tarif Sertifikasi'!$B$7:$I$22,8,FALSE)),TEXT(VLOOKUP(C7,'Master Tarif Sertifikasi'!$B$7:$I$22,8,FALSE),"0"),"Hubungi Kami"),"Hubungi Kami"))
+
+   Jika spreadsheet memakai pemisah titik koma, gunakan:
+
+=IF(C7="";"";IFERROR(IF(ISNUMBER(VLOOKUP(C7;'Master Tarif Sertifikasi'!$B$7:$I$22;8;FALSE));TEXT(VLOOKUP(C7;'Master Tarif Sertifikasi'!$B$7:$I$22;8;FALSE);"0");"Hubungi Kami");"Hubungi Kami"))
+
+   Salin M7 ke bawah hingga baris 500 (atau hingga baris jadwal).
+   Formula ini membuat nominal menjadi teks angka seragam untuk feed Google,
+   bukan mengubah cara input tarif di Master Tarif Sertifikasi.
+   Pada master tarif, isi nominal angka, tanggal berlaku, Publikasikan Tarif = Ya.
+
+4. Pada Jadwal Publik Website, isi Publikasikan (L) = Ya hanya jika jadwal sudah
+   disetujui untuk ditampilkan. Isi status dan link pendaftaran jika tersedia.
+   Untuk status Pendaftaran dibuka dengan link HTTPS valid, tombol Daftar
+   mengarah ke link tersebut. Selain itu tombol Tanya Jadwal mengarah ke WA
+   resmi yang telah digunakan pada website sebelumnya.
+   Muat ulang halaman untuk membaca perubahan.
+
+5. Privasi: spreadsheet saat diperiksa sudah dapat dilihat siapa saja yang
+   memiliki link. Filter website bukan pengamanan akses spreadsheet.
+   Jangan masukkan data internal/rahasia di dokumen yang dibagikan ini.
+   Untuk pengelolaan tarif internal secara privat, gunakan workbook privat dan
+   spreadsheet umpan publik terpisah; konfigurasikan ID dan gid di JS sesuai
+   spreadsheet publik tersebut. Tidak perlu mempublikasikan seluruh workbook.
+
+6. Uji setelah upload: buka https://lsp-mkn.com/jadwal-sertifikasi.html,
+   pilih bulan, pilih skema, dan periksa harga. Apabila tidak ada baris Ya,
+   halaman akan menampilkan pemberitahuan belum ada jadwal publik.
+   Perubahan belum diunggah oleh asisten ke GitHub; uji koneksi live diperlukan.
