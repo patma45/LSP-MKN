@@ -108,7 +108,7 @@
     if(!filtered.length){
       const empty=node('div','schedule-empty');
       empty.append(node('h3','',tr('Belum ada jadwal yang dipublikasikan','No published schedules')),node('p','',tr('Silakan pilih bulan atau skema lain, atau hubungi kami untuk informasi lebih lanjut.','Choose another month or scheme, or contact us for more information.')));
-      const a=node('a','schedule-action',tr('Hubungi Kami','Contact us'));a.href='hubungi-kami.html';empty.append(a);list.append(empty);return;
+      const a=node('a','schedule-action',tr('Hubungi Kami','Contact us'));a.href='/hubungi-kami/';empty.append(a);list.append(empty);return;
     }
     for(let m=1;m<=12;m++){
       const group=filtered.filter(r=>r.month===m);if(!group.length)continue;
