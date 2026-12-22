@@ -1114,7 +1114,7 @@ header .top .tools #clock{flex:0 1 auto;white-space:nowrap;margin-right:8px;text
 <div class="checkActions"><button type="submit" id="chkGo" disabled>Cek sertifikat</button><button type="reset" id="chkReset">Atur ulang</button></div>
 </form>
 <div role="status" aria-live="polite"><p id="chkMessage"></p><dl id="chkData" hidden></dl></div>
-<a id="chkContact" href="/hubungi-kami/">Hubungi kami</a>
+<a id="chkContact" href="/hubungi-kami/">Hubungi Kami</a>
 <noscript>Aktifkan JavaScript untuk memeriksa sertifikat.</noscript>
 </div>
 </section>
@@ -1282,7 +1282,7 @@ assessorText();
   <script>(()=>{const buttons=[...document.querySelectorAll('.navtoggle')];const hover=matchMedia('(min-width:701px) and (hover:hover) and (pointer:fine)');function set(b,open){b.setAttribute('aria-expanded',String(open));document.getElementById(b.getAttribute('aria-controls')).hidden=!open;}function close(except){buttons.forEach(b=>{if(b!==except)set(b,false);});}buttons.forEach(b=>{const group=b.closest('.navgroup');group.addEventListener('pointerenter',e=>{if(hover.matches&&e.pointerType==='mouse'){close(b);set(b,true);}});group.addEventListener('pointerleave',e=>{if(hover.matches&&e.pointerType==='mouse'&&!group.contains(document.activeElement))set(b,false);});group.addEventListener('focusout',e=>{if(!group.contains(e.relatedTarget)&&!group.matches(':hover'))set(b,false);});b.addEventListener('click',e=>{const open=hover.matches&&e.detail>0?true:b.getAttribute('aria-expanded')!=='true';close(b);set(b,open);});});document.addEventListener('click',e=>{if(!e.target.closest('.navgroup'))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=buttons.find(b=>b.getAttribute('aria-expanded')==='true');close();if(b)b.focus();}});document.querySelectorAll('.navdrop a').forEach(a=>a.addEventListener('click',()=>close()));hover.addEventListener('change',()=>close());})();</script><script>(()=>{
  const endpoint='https://script.google.com/macros/s/AKfycbwSOTRWcF7bSR6rfoZh4O9ixWrXUF53IRe3fByKmlbGHc_I1raofy5HbO8aCCiF228mOA/exec';
  const el=id=>document.getElementById(id), form=el('checkForm'), go=el('chkGo'), data=el('chkData');
- const texts={chkTitle:['Cek status sertifikat','Check certificate status'],chkHelp:['Masukkan nomor blanko dan nama lengkap sesuai sertifikat.','Enter the blank number and full name as printed on the certificate.'],chkB:['Nomor Blanko Sertifikat','Certificate blank number'],chkC:['Nama Lengkap','Full name'],chkGo:['Cek sertifikat','Check certificate'],chkReset:['Atur ulang','Reset'],chkContact:['Hubungi kami','Contact us']};
+ const texts={chkTitle:['Cek status sertifikat','Check certificate status'],chkHelp:['Masukkan nomor blanko dan nama lengkap sesuai sertifikat.','Enter the blank number and full name as printed on the certificate.'],chkB:['Nomor Blanko Sertifikat','Certificate blank number'],chkC:['Nama Lengkap','Full name'],chkGo:['Cek sertifikat','Check certificate'],chkReset:['Atur ulang','Reset'],chkContact:['Hubungi Kami','Contact us']};
  const messages={idle:['',''],wait:['Memeriksa sertifikat…','Checking certificate…'],ok:['Data sertifikat ditemukan.','Certificate record found.'],none:['Data tidak ditemukan atau belum dipublikasikan. Periksa nomor blanko dan nama atau hubungi kami.','No published match. Check the blank number and name or contact us.'],error:['Layanan belum tersedia. Silakan coba lagi nanti atau hubungi kami.','Service unavailable. Please try again later or contact us.'],blank:['Isi nomor blanko dan nama terlebih dahulu.','Enter the blank number and name.']};
  let result={code:'idle'},req;
  function draw(){
@@ -1291,7 +1291,7 @@ assessorText();
   el('chkMessage').textContent=messages[result.code][en];data.replaceChildren();data.hidden=result.code!=='ok';go.disabled=result.code==='wait';
   if(data.hidden)return;
   const state={Aktif:'Active',Dibekukan:'Suspended',Dicabut:'Revoked',Kedaluwarsa:'Expired'};
-  const labels=en?['Certificate blank number','Full name','Scheme','Issued','Valid until','Status']:['Nomor blanko','Nama Lengkap','Skema sertifikasi','Tanggal terbit','Berlaku sampai','Status'];
+  const labels=en?['Certificate blank number','Full name','Scheme','Issued','Valid until','Status']:['Nomor Blanko','Nama Lengkap','Skema Sertifikasi','Tanggal Terbit','Berlaku Sampai','Status'];
   const date=s=>s.split('-').reverse().join('/');
   [result.blank,result.fullName,result.scheme,date(result.issued),date(result.until),en?state[result.state]:result.state].forEach((v,i)=>{
    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=labels[i];dd.textContent=v;data.append(dt,dd);
